@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平安夜快樂</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(#1b2a4a,#3a4a7a);font-family:-apple-system,"PingFang SC",sans-serif;color:#fff;overflow:hidden}
+.card{text-align:center;padding:32px 24px;max-width:420px;width:92vw}
+h1{font-size:40px;margin:0 0 8px}.sub{opacity:.85;margin:0 0 24px}
+input{width:100%;padding:14px;border:0;border-radius:14px;font-size:17px;text-align:center}
+button{margin-top:14px;padding:14px 28px;border:0;border-radius:999px;background:#ff5a5a;color:#fff;font-size:17px;font-weight:600}
+#msg{font-size:24px;min-height:36px;margin-top:26px;line-height:1.5}
+.drop{position:fixed;top:-40px;font-size:28px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+</style></head><body>
+<div class="card">
+<div style="font-size:56px">🍎</div>
+<h1>平安夜快樂</h1>
+<p class="sub">輸入名字，送你一顆平安果</p>
+<input id="name" placeholder="你的名字" maxlength="12">
+<br><button id="go">接平安果</button>
+<div id="msg"></div>
+</div>
+<script>
+const nameEl=document.getElementById('name'),msg=document.getElementById('msg');
+const preset=new URLSearchParams(location.search).get('name');
+if(preset)nameEl.value=preset;
+function rain(){for(let i=0;i<36;i++){const s=document.createElement('span');s.className='drop';s.textContent=['🍎','⭐','❄️'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5200)}}
+document.getElementById('go').onclick=()=>{const n=nameEl.value.trim()||'朋友';msg.textContent=n+'，平安夜快樂！願你平平安安 🍎';rain()};
+if(preset)document.getElementById('go').click();
+</script></body></html>
