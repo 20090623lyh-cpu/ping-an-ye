@@ -26,7 +26,6 @@ button{margin-top:14px;padding:14px 28px;border:0;border-radius:999px;background
 <input id="name" placeholder="你的名字" maxlength="12">
 <br><button id="go">接平安果</button>
 <div id="msg"></div>
-<br><button id="share" style="background:#fff;color:#1b2a4a">複製連結，分享給朋友</button>
 </div>
 <script>
 const nameEl=document.getElementById('name'),msg=document.getElementById('msg');
@@ -35,5 +34,4 @@ if(preset)nameEl.value=preset;
 function rain(){for(let i=0;i<36;i++){const s=document.createElement('span');s.className='drop';s.textContent=['🍎','⭐','❄️'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5200)}}
 document.getElementById('go').onclick=()=>{const n=nameEl.value.trim()||'朋友';msg.textContent=n+'，平安夜快樂！願你平平安安 🍎';rain()};
 if(preset)document.getElementById('go').click();
-document.getElementById('share').onclick=async()=>{const url='https://20090623lyh-cpu.github.io/ping-an-ye/?v=2';try{await navigator.clipboard.writeText(url);msg.textContent='連結複製好了，去微信貼上發給朋友吧 🍎'}catch(e){prompt('長按複製這個連結',url)}};
 </script></body></html>
